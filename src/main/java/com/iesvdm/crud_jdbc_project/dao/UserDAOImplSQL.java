@@ -58,20 +58,20 @@ public class UserDAOImplSQL implements UserDAO {
     }
 
     @Override
-    public User finbByUsername(String username) {
+    public User findByUsername(String username) {
         String sql = """
                 select * from user
                 where username = ?;
                 """;
 
-        jdbcTemplate.queryForObject(sql, (rs,rowNums) ->
+        User user = jdbcTemplate.queryForObject(sql, (rs,rowNums) ->
             User.builder()
                     .id(rs.getLong("id"))
                     .username(rs.getString("username"))
                     .password(rs.getString("password"))
                     .build()
                 , username);
-            return null;
+            return user;
 
 
     }

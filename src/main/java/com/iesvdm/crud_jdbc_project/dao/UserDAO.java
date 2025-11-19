@@ -5,6 +5,8 @@ import com.iesvdm.crud_jdbc_project.model.User;
 
 
 public interface UserDAO{
+    User create();
+
     /*
     * @param user la password debe venir encriptada
     * @return user creado con su id
@@ -15,5 +17,6 @@ public interface UserDAO{
      * @param username la password debe venir encriptada
      * @return user creado con su id
      */
-    User finbByUsername(String username);
+    User findByUsername(String username);
+
 }
