@@ -31,21 +31,28 @@ public class PiramideController {
     }
 
 
-    @PostMapping("/piramide/generar")
+    @PostMapping("/piramide/mostrar")
     public String accesoLogin(Model model, @ModelAttribute PiramideDTO piramideDTO) {
         //Obtenemos la altura desde el DTO
         int altura = piramideDTO.getAltura();
         //Asignamos la ruta de la imagen a un STRING
         String gato ="/img/gato.png";
         //Creamos una lista de filas para almacenar cada fila de la pirámide
-        List<String> filas = new ArrayList<>();
-        for (int i = 0; i < altura; i++) {
-            for (int j = 0; j < i; j++) {
-                filas.add(gato);
+        List<List<String>> piramide = new ArrayList<>();
+        for (int i = 1; i <= altura; i++) {
+            List<String> fila = new ArrayList<>();
+            //vamos a crear los espacios para centrar la piramide
+            for (int j = 1; j <= (altura-i); j++) {
+                fila.add(" ");
             }
+            //añadimos los gatos a la fila
+            for (int k = 1; k <= (i*2-1); k++) {
+                fila.add(gato);
+            }
+            //añadimos la fila a la piramide
+            piramide.add(fila);
         }
-
-        model.addAttribute("lista", filas);
+        model.addAttribute("piramide", piramide);
         return "piramide";
     }
 

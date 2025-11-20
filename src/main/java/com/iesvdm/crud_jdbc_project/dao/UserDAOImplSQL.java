@@ -9,6 +9,7 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import java.sql.PreparedStatement;
+import java.util.List;
 
 @Slf4j
 
@@ -74,5 +75,20 @@ public class UserDAOImplSQL implements UserDAO {
             return user;
 
 
+    }
+
+    @Override
+    public List<User> getAll() {
+        List<User> listUsers = jdbcTemplate.query(
+                """
+                select * from user;
+                """,
+                (rs,rowNums) -> new User(
+                                rs.getLong("id"),
+                                rs.getString("username"),
+                                rs.getString("password")
+                )
+        );
+        return listUsers;
     }
 }

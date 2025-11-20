@@ -3,6 +3,8 @@ package com.iesvdm.crud_jdbc_project.dao;
 
 import com.iesvdm.crud_jdbc_project.model.User;
 
+import java.util.List;
+
 
 public interface UserDAO{
     User create();
@@ -19,4 +21,5 @@ public interface UserDAO{
      */
     User findByUsername(String username);
 
+    List<User> getAll();
 }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PIRAMIDE</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div>
+    <h1>GESTION DE USUARIOS</h1>
+
+    <table>
+        <tr>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+        </tr>
+
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.username}"></td>
+            <td th:text="${u.password}"></td>
+        </tr>
+    </table>
+</div>
+<form method="post" th:object="${user}" th:action="@{/login/admin/agregar}"> <!--th:field"*{nombre}"-->
+    <br>
+    <div class="flex">
+
+        <div>
+
+            <input th:placeholder="Usuario" th:field="*{username}" id="username" th:type="text"><br>
+
+            <input th:placeholder="Contraseña" th:field="*{password}" id="password" th:type="text">
+            <button type="submit">Enviar</button>
+        </div>
+
+    </div>
+
+</form>
+
+
+</body>
+</html>

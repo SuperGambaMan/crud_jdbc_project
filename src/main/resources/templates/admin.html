@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>INICIO CORRECTO ADMIN</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<form method="get" th:action="@{/admin}"> <!--th:field"*{nombre}"-->
+
+    <h1>INICIO CORRECTO COMO ADMIN</h1>
+    <br>
+    <div class="flex">
+
+       <p>Acceso concedido</p>
+
+    </div>
+
+    <div>
+        <a th:href="@{/login/admin/agregar}">Agregar Usuarios</a>
+    </div>
+</form>
+
+</body>
+</html>

@@ -9,23 +9,27 @@
 
 <body>
 
-<form method="post" th:object="${piramideDTO}" th:action="@{/piramide/generar}"> <!--th:field"*{nombre}"-->
+<form method="post" th:object="${piramideDTO}" th:action="@{/piramide/mostrar}"> <!--th:field"*{nombre}"-->
 
-    <h1>LOGIN</h1>
+    <h1>PIRAMIDE</h1>
     <br>
     <div class="flex">
 
         <div>
-            <label for="altura">Altura de la piramide:</label>
-            <input type="number" id="altura" th:field="*{altura}" required />
+            <label for="altura">¿Cual será la altura de la pirámide?:</label> <br>
+            <input th:field="*{altura}" id="altura" th:type="number"><br>
+            <button type="submit">Enviar</button>
         </div>
 
     </div>
 
-    <div>
-        <button type="submit">Enviar</button>
-    </div>
 </form>
+<div>
+    <h1>GATOS</h1>
+    <div th:each="fila : ${piramide}" >
+        <img th:each="gato : ${fila}" th:src="${gato}" width="80">
+    </div>
+</div>
 
 </body>
 </html>
